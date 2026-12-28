@@ -512,3 +512,28 @@ DirectQuery**: see section 9.
 
 The [README](../README.md) walks a fresh clone to a running database, a loaded
 raw layer and a green `dbt build`, with nothing needed from the author.
+
+---
+
+<!-- The French title below is read as is by a folder check. Do not translate or number it. -->
+
+## Dossiers
+
+One row per top-level folder. A folder that git does not carry is listed too, so
+that a working copy holds nothing unexplained.
+
+| Folder | Role | Published | At closure |
+|---|---|---|---|
+| `ingestion/` | one Python package per source, from download to the `raw` tables (section 3); `mamh_roll/` is extracted to a file, not loaded | yes | kept |
+| `src/` | plumbing shared by every source: database connection, migration runner, pipeline run log | yes | kept |
+| `sql/` | `bootstrap/`, the ten numbered migrations: run by Docker on a new volume, by `scripts/migrate.sh` on a running database (section 4) | yes | kept |
+| `dbt/` | the dbt project: staging, intermediate and marts models, seeds, macros, singular tests (section 5) | yes, without build output | kept |
+| `tests/` | the pytest suite, with reduced real source files in `fixtures/` | yes | kept |
+| `scripts/` | the commands a person or the scheduler runs: setup, tunnel, migrations, dbt, deployment, pipeline entry point, publication checks, report oracle, diagram and map generators | yes | kept |
+| `n8n/` | the exported weekly workflow, and how it reaches the pipeline (section 8) | yes | kept |
+| `powerbi/` | report design and DAX, connection guide, theme, icons, map shapes | yes, except report files holding APCIQ figures (section 9) | kept |
+| `docs/` | this document, the brief, methodology, limitations, source matrix, one document per domain; `erd/` for the data model, `img/` for the README pictures | yes, except local working notes | kept |
+| `data/` | landing zone for files fetched at runtime, mainly the APCIQ PDF cache in `data/apciq/` | no, only `.gitkeep`, which gives the container its mount point | kept, local only |
+| `sample_data/` | small real extracts from redistributable sources, to check the source matrix without a download. Not under `data/`, for two reasons: `docker-compose.yml` mounts another directory on `/app/data`, which would hide the extracts in the container, and `.gitignore` excludes `data/*`, which would drop them from git | yes | kept |
+| `Video/` | editing projects and renders of the report's presentation videos | no | kept, local only |
+| `Backlog-local/` | backups and working notes | no | kept, local only |
