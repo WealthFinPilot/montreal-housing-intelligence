@@ -81,4 +81,4 @@ The code is under the [MIT licence](LICENSE). The data keeps the licence of each
 - Ville de Montréal open data is used under CC BY 4.0.
 - APCIQ figures are shown for a non-commercial project and never redistributed as data. See [the terms followed](docs/apciq.md).
 
-[sebastienoger.ca](https://sebastienoger.ca) · [GitHub](https://github.com/WealthFinPilot)
+[Sébastien Oger on LinkedIn](https://www.linkedin.com/in/s%C3%A9bastien-oger-49009382)
