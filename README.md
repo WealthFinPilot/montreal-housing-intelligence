@@ -2,6 +2,8 @@
 
 **Where can a first-time buyer still afford to buy on the Island of Montreal, and on what income?**
 
+Find this project on my portfolio: **[Montreal Housing Intelligence](https://sebastienoger.ca/projets/montreal-housing)**
+
 ![Affordability page of the Power BI report: map of the island, share of tracts within reach, trend since 2019](docs/img/report-2-affordability.png)
 
 **[Open the interactive report](https://sebastienoger.ca/projets/montreal-housing/)** · [Method](docs/methodology.md) · [Limitations](docs/limitations.md)
