@@ -506,7 +506,7 @@ seriously rather than fixing something else first.
 | The scheduler's key leaks | `command=` forces one script, `from=` accepts only the Docker subnet, `restrict` disables forwarding, and the script matches a six-word whitelist without ever evaluating the request |
 | A pipeline starves the production n8n stack | memory ceilings (1 GB database, 2 GB runner), a non-blocking lock, one build per run |
 | The pipeline alters its own code | the code is mounted read-only in the runner |
-| A secret reaches git | `.env` is untracked; deployment ships a commit, not a folder; `check-secrets.sh` scans the files and the history, and ends with a positive control |
+| A secret reaches git | `.env` is untracked; deployment ships a commit, not a folder; `check-secrets.sh` scans the files and the history, and ends with a positive control; gitleaks scans every push again on GitHub |
 | A licence is breached | no APCIQ figure in any tracked file, enforced by section 6 of `check-secrets.sh`; report files ignored by default |
 | A personal identifier is published | commits use a no-reply address; the alerting workflow, which holds a chat ID, is not versioned |
 
@@ -553,6 +553,7 @@ that a working copy holds nothing unexplained.
 | `scripts/` | the commands a person or the scheduler runs: setup, tunnel, migrations, dbt, deployment, pipeline entry point, publication checks, report oracle, diagram and map generators | yes | kept |
 | `n8n/` | the exported weekly workflow, and how it reaches the pipeline (section 8) | yes | kept |
 | `powerbi/` | report design and DAX, connection guide, theme, icons, map shapes | yes, except report files holding APCIQ figures (section 9) | kept |
+| `.github/` | the workflow that runs gitleaks on every push and pull request; its rules are in `.gitleaks.toml` | yes | kept |
 | `docs/` | this document, the brief, methodology, limitations, source matrix, findings, report pages, installation guide, one document per domain; `erd/` for the data model, `img/` for the pictures | yes, except local working notes | kept |
 | `data/` | landing zone for files fetched at runtime, mainly the APCIQ PDF cache in `data/apciq/` | no, only `.gitkeep`, which gives the container its mount point | kept, local only |
 | `sample_data/` | small real extracts from redistributable sources, to check the source matrix without a download. Not under `data/`, for two reasons: `docker-compose.yml` mounts another directory on `/app/data`, which would hide the extracts in the container, and `.gitignore` excludes `data/*`, which would drop them from git | yes | kept |

@@ -168,10 +168,14 @@ It answers nothing in a report and it names a document the licence covers.
 
 ## 5. Relationships
 
-Thirteen, all one-to-many, all single direction. No bidirectional filter
-anywhere: the model has two geography dimensions that deliberately do not reach
-the same facts, and a bidirectional relationship is precisely what would make
-one of them appear to.
+Seventeen, all one-to-many. Sixteen filter in a single direction, because the
+model has two geography dimensions that deliberately do not reach the same
+facts, and a bidirectional relationship between them is precisely what would
+make one of them appear to.
+
+The seventeenth, `Sector` to `Place_map`, is **bidirectional on purpose**: a
+click on a map shape has to filter `Sector`, and through it the market facts. In
+single direction, `Sector` would filter the map and never the reverse.
 
 | From (one) | To (many) | On |
 |---|---|---|
@@ -185,13 +189,17 @@ one of them appear to.
 | `Sector[geography_key]` | `fact_mortgage_scenario` | `geography_key` |
 | `Sector[geography_key]` | `fact_affordability` | `apciq_geography_key` |
 | `Census_Tract[geography_key]` | `fact_affordability` | `census_tract_geography_key` |
-| `property_type[property_type_code]` | the four market and affordability facts | `property_type_code` |
+| `property_type[property_type_code]` | `fact_market` | `property_type_code` |
+| `property_type[property_type_code]` | `fact_market_trailing_12m` | `property_type_code` |
+| `property_type[property_type_code]` | `fact_mortgage_scenario` | `property_type_code` |
+| `property_type[property_type_code]` | `fact_affordability` | `property_type_code` |
 | `household_profile[household_profile_code]` | `fact_affordability` | `household_profile_code` |
 | `interest_rate_series[series_id]` | `fact_interest_rate` | `series_id` |
+| `Sector[geography_key]` | `Place_map` — **both directions** | `apciq_geography_key` |
 
 ### A missing relationship raises nothing — it answers
 
-One of these thirteen was absent when page 2 was built on 2026-08-29:
+One of these was absent when page 2 was built on 2026-08-29:
 `property_type` reached `fact_market`, so page 1 worked, but it did not
 reach `fact_affordability`. Power BI reported no error. The slicer moved, the
 visuals redrew, and every figure on the page was the average of condominium,

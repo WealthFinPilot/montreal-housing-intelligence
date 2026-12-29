@@ -1,0 +1,12 @@
+# gitleaks default rules, plus a canary: a fake secret in a known format, used
+# to prove that the scan really reads what it is given. It protects nothing.
+title = "Publication check"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "canari-j4"
+description = "Canary of the publication check: a fake secret with no value"
+regex = '''CANARI-J4-[0-9a-f]{16}'''
+keywords = ["canari-j4"]
