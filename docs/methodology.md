@@ -38,6 +38,18 @@ prose, because prose does not reach a Power BI report.
 A reader who rejects an assumption can filter it out. A reader who rejects a
 sentence in a README cannot.
 
+### The ground rules
+
+Enforced in the code and the models, not merely stated:
+
+* `asking_price` ≠ `sale_price` ≠ municipal assessment.
+* A withdrawn listing is **not** a sale.
+* Observed data, derived data and assumption are always distinguished.
+* "Association", never "cause".
+* Sources have different grains. That is exposed through bridge tables, never
+  hidden behind an implicit join.
+* A missing value is never invented or silently interpolated.
+
 ---
 
 ## 2. The chain
@@ -70,6 +82,18 @@ sentence in a README cannot.
 ```
 
 The numbered steps are the six sections below.
+
+![The five chains behind one affordability verdict](img/dbt-lineage-affordability.png)
+
+*What dbt builds before a single tract can be called affordable: an APCIQ price
+carried through `fact_mortgage_scenario`, a Statistics Canada household income,
+the CPI index that restates that income in the dollars of the quarter, the
+geographic bridge that ties a census tract to an APCIQ sector, and the household
+profile. The figure on each model is how many dbt tests guard it — 20 on the
+fact itself. Read from the dbt lineage panel on 2026-09-15 and checked against
+the manifest; [`architecture.md`](architecture.md) carries the graph of the
+25 models — 22 linked, 3 listed apart because they have no dbt parent —
+regenerated from that manifest rather than drawn.*
 
 ---
 

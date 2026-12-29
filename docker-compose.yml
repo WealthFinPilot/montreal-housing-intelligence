@@ -67,7 +67,7 @@ services:
       # 127.0.0.1 is the whole security model here. The database listens ONLY
       # on the server's loopback interface: it is unreachable from the internet,
       # even though this host has no firewall. Power BI and dbt reach it through
-      # an SSH tunnel -- see the README.
+      # an SSH tunnel -- see docs/reproduce.md.
       #
       # Writing "5432:5432" instead would expose it to the entire internet.
       - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"

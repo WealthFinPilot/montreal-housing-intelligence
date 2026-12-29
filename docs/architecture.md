@@ -13,7 +13,12 @@ This document owns the **shape** of the system. It links rather than repeats:
 | How the report connects, and its model | [`../powerbi/README.md`](../powerbi/README.md) |
 | Every column of every mart | [`erd/mhi-marts.sql`](erd/mhi-marts.sql) |
 
-Every count below was read from the live database on **2026-09-14**.
+Every count below was read from the live database on **2026-09-14**, except the
+number of pytest tests, counted on 2026-12-28.
+
+Code, column names and documentation are in English. The French passages are
+quotations: source definitions and licence clauses, kept verbatim as their
+publishers wrote them.
 
 ---
 
@@ -140,7 +145,7 @@ others:
 | `load.py` | the database | the network |
 | `run.py` | the order of the above, and the run log | — |
 
-That split is what lets **174 pytest tests** run the parsers against real,
+That split is what lets **179 pytest tests** run the parsers against real,
 reduced source files in `tests/fixtures/` with no network at all.
 
 ### Three rules every loader obeys
@@ -376,22 +381,27 @@ and the `.sql` disagree, the `.sql` is right.
 
 | Gate | Runs | Catches |
 |---|---|---|
-| `pytest` — 174 tests | before a commit | parsers on real reduced source files; loaders on the **real tables inside a transaction that is always rolled back**; migrations that are not replayable |
+| `pytest` — 179 tests | before a commit | parsers on real reduced source files; loaders on the **real tables inside a transaction that is always rolled back**; migrations that are not replayable |
 | `dbt build` — 321 tests | every build, including the scheduled one | 288 generic tests plus **33 singular tests**, the ones that matter: every published cell reaches `fact_market` with its value and its status; the tracts carry every resident of the island; the sector polygons tile the island exactly |
 | `scripts/report_oracle.py` | at report acceptance | computes from the marts what every card must display, so a visual with the right shape and the wrong number does not pass |
 | `scripts/check-secrets.sh` — 8 sections | before every commit | `.env` values in any tracked file **and in the git history**, keys, public IP addresses, **APCIQ figures written directly or indirectly**, and files it cannot read — which it lists rather than skips |
 | `scripts/check_powerbi_project.py` | before committing report definitions | a number shaped like a price inside a Power BI project file |
 
-The same five gates, on the two paths they guard — the board in
-[the README](../README.md#five-gates-at-five-different-moments) is drawn from
-this source:
+The same five gates, on the two paths they guard:
+
+![The five gates, on the two paths they guard](img/quality-gates.png)
+
+<sub>Diagram laid out with AI from the table above. Its counts are those of
+2026-09-17; the pytest suite has grown since.</sub>
+
+The same picture as a mermaid source, kept up to date:
 
 ```mermaid
 flowchart LR
   CHANGE(["I change a parser,<br/>a model or a report"])
   DATA(["Monday 10:00<br/>new data arrives"])
 
-  G1{{"pytest — 174 tests<br/>parsers on real files, loaders<br/>in a rolled-back transaction"}}
+  G1{{"pytest — 179 tests<br/>parsers on real files, loaders<br/>in a rolled-back transaction"}}
   G2{{"check-secrets.sh — 8 sections<br/>secrets, public IPs, APCIQ figures,<br/>the git history included"}}
   G3{{"check_powerbi_project.py<br/>a number shaped like a price<br/>in a report definition"}}
   G4{{"dbt build — 321 tests<br/>288 generic + 33 singular:<br/>every published cell, every polygon"}}
@@ -459,6 +469,17 @@ exited `70` as designed.
 | `dim_geography` **split into two tables** at import | the market facts key on a sector, the affordability fact on a tract; one dimension covering both would filter one and silently not the other |
 | **Shape files versioned** in `powerbi/shapes/` | 541 tracts, 18 sectors, 36 places — Statistics Canada and city open licences, so the maps can be redrawn after a clone |
 
+![The Power BI semantic model](img/powerbi-model.png)
+
+*The Power BI semantic model: five fact tables in the centre, seven dimensions
+around them, 17 one-to-many relationships, only one of them bidirectional
+(`Place_map` ↔ `Sector`, so a map shape can filter the market facts). The
+database's single geography table is split at import into `Sector` and
+`Census_Tract`, because the market facts are keyed on a sector and the
+affordability fact on a tract. The five tables along the top carry no
+relationship on purpose: the DAX measures, the two what-if parameters, and the
+two published lending-rule tables the down-payment measures look up.*
+
 The report has four pages: **Market** (the market by APCIQ sector),
 **Affordability** (census tracts, on a map coloured by the income shortfall),
 **First-time buyer** (a verdict per sector under an income and a down payment
@@ -468,7 +489,7 @@ the reader chooses) and **Macro** (the rate series). Its design and every DAX me
 **The report file is not in the repository.** It holds APCIQ figures in a
 compressed model no scanner can inspect, and the repository does not distribute
 the source's figures. The report is shown instead — screenshots in the README
-and a version published to the web, under the policy in
+and in [`report.md`](report.md), and a version published to the web, under the policy in
 [`apciq.md`](apciq.md) section 1. The only committed report file is the
 milestone J2 one, which holds Bank of Canada rates only.
 
@@ -510,7 +531,7 @@ DirectQuery**: see section 9.
 
 ## 12. Reproducing it
 
-The [README](../README.md) walks a fresh clone to a running database, a loaded
+[`reproduce.md`](reproduce.md) walks a fresh clone to a running database, a loaded
 raw layer and a green `dbt build`, with nothing needed from the author.
 
 ---
@@ -532,7 +553,7 @@ that a working copy holds nothing unexplained.
 | `scripts/` | the commands a person or the scheduler runs: setup, tunnel, migrations, dbt, deployment, pipeline entry point, publication checks, report oracle, diagram and map generators | yes | kept |
 | `n8n/` | the exported weekly workflow, and how it reaches the pipeline (section 8) | yes | kept |
 | `powerbi/` | report design and DAX, connection guide, theme, icons, map shapes | yes, except report files holding APCIQ figures (section 9) | kept |
-| `docs/` | this document, the brief, methodology, limitations, source matrix, one document per domain; `erd/` for the data model, `img/` for the README pictures | yes, except local working notes | kept |
+| `docs/` | this document, the brief, methodology, limitations, source matrix, findings, report pages, installation guide, one document per domain; `erd/` for the data model, `img/` for the pictures | yes, except local working notes | kept |
 | `data/` | landing zone for files fetched at runtime, mainly the APCIQ PDF cache in `data/apciq/` | no, only `.gitkeep`, which gives the container its mount point | kept, local only |
 | `sample_data/` | small real extracts from redistributable sources, to check the source matrix without a download. Not under `data/`, for two reasons: `docker-compose.yml` mounts another directory on `/app/data`, which would hide the extracts in the container, and `.gitignore` excludes `data/*`, which would drop them from git | yes | kept |
 | `Video/` | editing projects and renders of the report's presentation videos | no | kept, local only |

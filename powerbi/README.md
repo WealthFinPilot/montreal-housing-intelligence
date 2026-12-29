@@ -346,10 +346,11 @@ cannot, it declares its own clean verdict worthless.
 ## 8. Governance
 
 **The report is shown; its data is not distributed.** Decided on 2026-09-16:
-screenshots of the four pages appear in the README, and the report is published
+screenshots of the four pages appear in [`../docs/report.md`](../docs/report.md),
+two of them in the README, and the report is published
 with *Publish to web*, as a non-commercial portfolio project. The credit
 « Source : APCIQ par le système Centris » sits on the page that shows the
-report — the README section for the screenshots, the hosting page for the
+report — the README and `report.md` for the screenshots, the hosting page for the
 embedded report — and **not on the report canvas**, so a bare *Publish to web*
 link carries no credit and is generated last, after the hosting page is live.
 The full policy — including what *Publish to web* exposes, and the tension with

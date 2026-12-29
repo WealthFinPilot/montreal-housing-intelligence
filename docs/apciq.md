@@ -30,10 +30,11 @@ website terms, and it **does not distribute** them:
 
 | | |
 |---|---|
-| **Shown, credited** | Screenshots of the dashboard in the README, and the Power BI report published with *Publish to web* and embedded in a hosting page. The credit « Source : APCIQ par le système Centris » is carried by whatever shows the figures — this README section, and the hosting page beside the embedded report. Nothing built on these figures is sold or monetised. |
+| **Shown, credited** | Screenshots of the dashboard in the README and in [`report.md`](report.md), and the Power BI report published with *Publish to web* and embedded in a hosting page. The credit « Source : APCIQ par le système Centris » is carried by whatever shows the figures — the README and `report.md` for the screenshots, and the hosting page beside the embedded report. Nothing built on these figures is sold or monetised. |
 | **Not distributed** | No APCIQ figure in a tracked text file, an exported dataset or a sample. The 29 archived PDFs and the report's `.pbix` stay out of git. The repository ships the code that reads the source, never the source. |
 
-The four screenshots are `docs/img/report-1-market.png` through
+The four screenshots, all shown in [`report.md`](report.md) and two of them in the
+README, are `docs/img/report-1-market.png` through
 `report-4-rates.png`, taken on 2026-09-17. Section 7 of
 `scripts/check-secrets.sh` lists them among the files it cannot look inside:
 they carry APCIQ figures on purpose, and this paragraph is the decision that
