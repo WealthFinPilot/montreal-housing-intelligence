@@ -31,7 +31,7 @@ Three severities, and they mean different things:
 | 7 | Quarterly figures are a vintage: 12 months ≠ four quarters | **Material** |
 | 8 | Four editions contradict themselves, and are loaded anyway | **Material** |
 | 9 | 27.5 % of sector cells carry no price at all | **Material** |
-| 10 | The contracted rate stopped publishing on 2026-06-02 | **Material** |
+| 10 | The contracted rate arrives in batches, months late | **Material** |
 | 11 | Every figure on the affordability page assumes one type and one quarter | **Material** |
 | 12 | 26 of 34 places show a larger territory than the one asked for | **Material** |
 | 13 | No listings: no area, no price per square foot, no condo fees | **Material** |
@@ -317,32 +317,36 @@ aggregate to a threshold needs an explicit `NOT ISBLANK`.
 
 ---
 
-## 10. The contracted rate stopped publishing on 2026-06-02 — **Material**
+## 10. The contracted rate arrives in batches, months late — **Material**
 
-`FVI_MTG_RATE_5Y_FIX` is the rate the whole mortgage chain computes on. Measured
-2026-09-13:
+`FVI_MTG_RATE_5Y_FIX` is the rate the whole mortgage chain computes on. The series
+is weekly, with no gap above 7 days between two observation dates. Since June 2026
+those observations no longer arrive weekly. Measured 2026-12-29, by the date each
+one first entered the database:
 
-| Series | Last observation | Days since | Usual gap | Largest gap ever |
-|---|---|---|---|---|
-| `FVI_MTG_RATE_5Y_FIX` | **2026-06-02** | **103** | 7 days | **7 days** |
-| `V80691335` (posted) | 2026-09-09 | 4 | 7 days | 7 days |
-| `V39079` (policy) | 2026-09-08 | 5 | 1 day | 5 days |
+| Collected on | Observations | Covering |
+|---|---|---|
+| 2026-09-28 | 12 | 2026-06-09 to 2026-08-25 |
+| 2026-12-21 | 13 | 2026-09-01 to 2026-11-24 |
 
-In 596 observations that series never once went more than 7 days without
-publishing. It has now gone **fourteen and a half weeks**, while the other two
-series ingested by the same pipeline on the same day are current. **The pipeline
-is fine; the source has gone quiet.**
+The posted and policy rates, ingested by the same pipeline, both run to
+2026-12-23. An earlier version of this section, measured on 2026-09-13, said the
+series had stopped publishing. It had not. **Why it comes in batches is unknown,
+and is guessed nowhere.**
 
-Valet answers HTTP 200 and says nothing about a discontinuation. **Suspended,
-withdrawn or late is unknown, and is guessed nowhere.**
+**What it changes:** a quarter can be computed on part of its weeks, then move
+when the rest arrives. 2026 Q2 was first priced on 9 weeks, at 4.247 %. With all
+13 it stands at 4.256 %, and the plex share for a couple went from 0.9 % to 0.6 %.
+The condominium shares did not move.
 
-**What is forbidden:** presenting the mortgage scenario for a quarter APCIQ
-publishes after this date as if it had a contracted rate.
+**What is forbidden:** presenting the mortgage scenario of a recent quarter as
+final without reading `contract_rate_observation_count`. A full quarter holds 12
+to 14 observations.
 
 ⚠️ **Nothing says this on screen any more.** `Rate freshness warning` was
 removed from page 4 on 2026-09-12. **dbt freshness stays green on it**, because
 freshness answers a different question — whether *our ingestion* is recent, not
-whether *the source* still publishes.
+whether *the source* is up to date.
 
 ---
 

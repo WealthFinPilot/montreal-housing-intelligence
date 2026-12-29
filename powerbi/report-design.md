@@ -1117,6 +1117,11 @@ often as the daily one. That is section 22 of the brief in one card.
 
 #### The contracted series stopped publishing on 2026-06-02, and calling that a lag was wrong
 
+> **Superseded on 2026-12-29: it was a lag after all.** The missing weeks arrived in
+> two batches, on 2026-09-28 and 2026-12-21. 2026 Q2 now holds its 13 weeks: 4.256 %
+> contracted, a 1.83-point gap where this document says 1.84. The text below is kept
+> as measured on 2026-08-30; the current state is in `docs/limitations.md` section 10.
+
 **This paragraph replaces one written on 2026-08-27 that explained the gap as a
 publication lag.** That explanation fitted one quarter and no others, and it was
 never measured — the same fault the trailing-12-month finding of J3.5 avoided by

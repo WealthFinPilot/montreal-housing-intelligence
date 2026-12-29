@@ -81,9 +81,10 @@ throws away the larger half of the income signal.
 
 ### And it shows up again in the output
 
-2026 Q2, condominium, couple profile: **the verdict changes from one tract to
-another, at an identical price, in 17 of the 18 sectors.** Sector 12 has 2
-affordable tracts out of 47; sector 15 has 24 out of 40. A sector-grain model
+2026 Q2, condominium, couple profile, income restated by the CPI: **the verdict
+changes from one tract to another, at an identical price, in 14 of the 17 sectors
+with a published price.** Sector 12 has 32 affordable tracts out of 47;
+sector 15 has 39 out of 40. In 2020 dollars it changes in all 17. A sector-grain model
 would have issued one verdict per sector and been wrong about a large part of
 each. The opening measurement and the finished table agree by two independent
 routes.
@@ -218,20 +219,22 @@ dropped, with `posted_minus_contract_rate_points` beside it.
 
 | 2026 Q2 | Posted | Contracted |
 |---|---|---|
-| 5-year rate | 6.090 % | **4.247 %** |
-| Qualifying rate | 8.090 % | **6.247 %** |
+| 5-year rate | 6.090 % | **4.256 %** |
+| Qualifying rate | 8.090 % | **6.256 %** |
 
-A 1.84-point gap. Run through the qualifying rate and a 25-year amortization on
-the median island condominium, it moves the required income by **15 %** — the
-dollar figures are not reproduced here, for the reason given in section 5.4.
+A 1.83-point gap. Run through the qualifying rate and a 25-year amortization on
+the median island condominium, the posted rate requires an income **17 %
+higher** than the contracted one — the dollar figures are not reproduced here,
+for the reason given in section 5.4.
 Worse than the gap itself:
 CMHC states the qualifying rate on the **contract** rate, so stressing a posted
 rate applies the two-point buffer twice.
 
 Both series are weekly; the market table is quarterly. The rate used is the
 **mean of the weekly observations inside the quarter**, and the observation
-counts are carried — 9 to 14 per quarter across all 29, no quarter missing —
-so a thin quarter cannot pass for a full one.
+counts are carried — 12 to 14 per quarter from 2019 Q2 to 2026 Q3, measured
+2026-12-29 — so a thin quarter cannot pass for a full one. A recent quarter can be
+thin for months: see [limitation 10](limitations.md).
 
 ---
 

@@ -7,7 +7,9 @@ census income would give the price back. The rule and the check that enforces it
 are in [`docs/limitations.md`](limitations.md) section 4; what the dashboard
 shows, and under which terms, is in [`docs/apciq.md`](apciq.md) section 1.
 
-All figures were measured against the live database on 2026-09-14.
+All figures were measured against the live database on 2026-09-14. Those of
+sections 1, 4 and 5 were measured again on 2026-12-29, after the missing weeks of
+the contracted rate had arrived (section 5).
 
 ## 1. On a median income, one person is shut out almost everywhere
 
@@ -19,7 +21,7 @@ with the minimum down payment and no other capital — 2026 Q2:
 |---|---|---|---|---|
 | Condominium | 512 | **78.1 %** | 31.8 % | **0.8 %** |
 | Single-family | 395 | 4.3 % | 5.3 % | 0.0 % |
-| Plex | 317 | 0.9 % | 0.3 % | 0.0 % |
+| Plex | 317 | 0.6 % | 0.3 % | 0.0 % |
 
 In **99.2 % of census tracts**, a single person on their neighbourhood's median
 income cannot buy their sector's median condominium.
@@ -68,13 +70,14 @@ and been wrong on a large part of each.
 The Bank of Canada publishes a **posted** 5-year rate, the one banks advertise,
 and a **contracted** 5-year rate for high-ratio mortgages — exactly the loan a
 buyer with the minimum down payment takes. On 2026 Q2: **6.090 % against
-4.247 %, a 1.84-point gap.** The model computes on the contracted rate and keeps
+4.256 %, a 1.83-point gap.** The model computes on the contracted rate and keeps
 both on the same row.
 
-That contracted series has published nothing since **2026-06-02** — 104 days on
-2026-09-14, for a series whose largest gap in 596 observations was 7 days. The
-pipeline is current on the other two series; the source has gone quiet, and the
-limitation says so rather than guessing why.
+That contracted series is weekly, but since June 2026 it has reached the project
+**in batches, months late**. Nothing came after 2026-06-02 until 12 weeks arrived
+together on 2026-09-28, then 13 more on 2026-12-21. The late weeks moved the
+2026 Q2 rate from 4.247 % to 4.256 %, and the plex share for a couple from 0.9 %
+to 0.6 %: [limitation 10](limitations.md) says what that forbids.
 
 ## 6. What the sources turned out to be
 

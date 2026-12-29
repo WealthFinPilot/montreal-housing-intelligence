@@ -286,8 +286,8 @@ are never both true:
 
 The scenario computes on the **contracted** rate, because a buyer putting down
 the legal minimum is a high-ratio borrower by definition — exactly the loan this
-series prices. The gap is not cosmetic: 1.84 points on 2026 Q2, worth about
-15 % of the required income. And CMHC states the qualifying rate **on the
+series prices. The gap is not cosmetic: 1.83 points on 2026 Q2, and the posted
+rate would require an income 17 % higher. And CMHC states the qualifying rate **on the
 contract rate**, so stressing a posted rate applies the buffer twice.
 
 Both rates sit on the **same row** of `fact_mortgage_scenario`, with
